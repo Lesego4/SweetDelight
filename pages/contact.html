@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact - Sweet Delights</title>
+  <link rel="stylesheet" href="../css/style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <!-- SEO Meta Tags -->
+  <meta name="description" content="Contact Sweet Delights Bakery - Visit our stores in Pretoria and Johannesburg, or get in touch via phone, email, or our contact form.">
+  <meta name="keywords" content="bakery contact, visit bakery, store locations, phone number, email address">
+</head>
+<body>
+  <!-- Header -->
+  <header>
+    <div class="header-container">
+      <h1>Sweet Delights Bakery</h1>
+      <button class="hamburger" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+    <nav>
+      <a href="../index.html">Home</a>
+      <a href="about.html">About Us</a>
+      <a href="products.html">Products</a>
+      <a href="enquiry.html">Enquiry</a>
+      <a href="contact.html" class="active">Contact</a>
+    </nav>
+  </header>
+
+  <!-- Contact Hero -->
+  <section class="hero">
+    <img src="../assets/contact-hero.jpg" alt="Contact Us">
+    <div class="hero-text">
+      <h2>Contact Us</h2>
+      <p>We're here to help with all your baking needs</p>
+    </div>
+  </section>
+
+  <!-- Contact Info Section -->
+  <section class="contact-info">
+    <div class="container">
+      <div class="contact-cards">
+        <div class="contact-card">
+          <i class="fas fa-phone-alt"></i>
+          <h3>Phone</h3>
+          <p>+27 71 234 5678</p>
+          <p>Mon-Sat: 7:00 AM - 6:00 PM</p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-envelope"></i>
+          <h3>Email</h3>
+          <p>info@sweetdelights.co.za</p>
+          <p>orders@sweetdelights.co.za</p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-map-marker-alt"></i>
+          <h3>Visit Us</h3>
+          <p>Pretoria Central, Shop 12</p>
+          <p>Johannesburg North, Mall Plaza</p>
+        </div>
+        <div class="contact-card">
+          <i class="fas fa-clock"></i>
+          <h3>Hours</h3>
+          <p>Mon-Sat: 7:00 AM - 6:00 PM</p>
+          <p>Sunday: 8:00 AM - 4:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Form Section -->
+  <section class="contact-form-section">
+    <div class="container">
+      <h2>Send Us a Message</h2>
+      
+      <!-- Real-time Widget -->
+      <div class="real-time-widget">
+        <h3>Current Time</h3>
+        <div class="clock" id="realTimeClock"></div>
+        <div class="visitor-counter">
+          Visitors Today: <span id="visitorCounter">0</span>
+        </div>
+      </div>
+
+      <form id="contactForm" class="contact-form">
+        <div class="form-group">
+          <label for="contactName">Full Name *</label>
+          <input type="text" id="contactName" name="name" required>
+          <div class="error" id="contactNameError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactEmail">Email Address *</label>
+          <input type="email" id="contactEmail" name="email" required>
+          <div class="error" id="contactEmailError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactPhone">Phone Number</label>
+          <input type="tel" id="contactPhone" name="phone">
+          <div class="error" id="contactPhoneError"></div>
+        </div>
+
+        <div class="form-group">
+          <label for="contactService">Service Interest</label>
+          <select id="contactService" name="service">
+            <option value="">Select a service</option>
+            <option value="custom-cakes">Custom Cakes</option>
+            <option value="catering">Catering</option>
+            <option value="wholesale">Wholesale</option>
+            <option value="general">General Information</option>
+            <option value="feedback">Feedback</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label for="contactMessage">Your Message *</label>
+          <textarea id="contactMessage" name="message" rows="6" required></textarea>
+          <div class="error" id="contactMessageError"></div>
+        </div>
+
+        <div class="success-message" id="contactSuccess"></div>
+
+        <button type="submit">Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- Map Section -->
+  <section class="map-section">
+    <div class="container">
+      <h2>Find Us Here</h2>
+      
+      <!-- Interactive Map Image -->
+      <div class="interactive-map">
+        <img src="../assets/Map.jpg" alt="Sweet Delights Bakery Location" class="map-image" id="interactiveMap">
+        <div class="map-overlay" id="mapOverlay">
+          <div class="overlay-content">
+            <h3>Visit Our Bakery</h3>
+            <p>Click to view on Google Maps</p>
+            <button class="map-btn" onclick="openGoogleMaps()">
+              <i class="fas fa-map-marker-alt"></i>
+              Open in Google Maps
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Google Map Embed -->
+      <div class="map-embed" id="mapEmbed" style="display: none;">
+        <iframe 
+          src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3579.123456789012!2d29.12345678901234!3d-23.12345678901234!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDA3JzI0LjQiUyAyOcKwMDcnNDEuNiJF!5e0!3m2!1sen!2sza!4v1234567890123!5m2!1sen!2sza" 
+          width="100%" 
+          height="400" 
+          style="border:0;" 
+          allowfullscreen="" 
+          loading="lazy" 
+          referrerpolicy="no-referrer-when-downgrade"
+          title="Sweet Delights Bakery Location on Google Maps">
+        </iframe>
+      </div>
+
+      <!-- Store Locations -->
+      <div class="store-locations">
+        <div class="store">
+          <h3>Pretoria Central</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Shop 12, Baker's Street, Pretoria Central</p>
+          <p><i class="fas fa-phone"></i> +27 71 234 5678</p>
+          <p><i class="fas fa-clock"></i> Mon-Sat: 7:00 AM - 6:00 PM</p>
+        </div>
+        <div class="store">
+          <h3>Johannesburg North</h3>
+          <p><i class="fas fa-map-marker-alt"></i> Mall Plaza, North Riding, Johannesburg</p>
+          <p><i class="fas fa-phone"></i> +27 71 234 5679</p>
+          <p><i class="fas fa-clock"></i> Mon-Sat: 7:00 AM - 6:00 PM</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-content">
+      <div class="social-media">
+        <a href="https://facebook.com" class="social-icon" aria-label="Facebook">
+          <i class="fab fa-facebook-f"></i>
+        </a>
+        <a href="https://instagram.com" class="social-icon" aria-label="Instagram">
+          <i class="fab fa-instagram"></i>
+        </a>
+        <a href="https://twitter.com" class="social-icon" aria-label="Twitter">
+          <i class="fab fa-twitter"></i>
+        </a>
+        <a href="https://whatsapp.com" class="social-icon" aria-label="WhatsApp">
+          <i class="fab fa-whatsapp"></i>
+        </a>
+      </div>
+      <p class="copyright">&copy; 2025 Sweet Delights Bakery. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="../js/script.js"></script>
+</body>
+</html>
